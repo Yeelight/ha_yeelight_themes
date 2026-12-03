@@ -677,6 +677,9 @@ function assertDistributionIntegration() {
   }
 }
 
+// 主题选择统一由 HA 个人资料页承担，packages 里不再有第二套主题选择器，
+// 所以"必须暴露 6 个主题"的对象是主题包本身（themes/yeelight.yaml），
+// package 只需继续保证不残留旧主题 id。
 function assertRuntimePackagesUseThemeNames() {
   const combinedPackages = `${readText(YEELIGHT_UI_PACKAGE)}\n${readText(LUCORE_UI_PACKAGE)}`;
   const legacyIds = [
@@ -695,9 +698,10 @@ function assertRuntimePackagesUseThemeNames() {
     }
   }
 
+  const themePackage = readText(THEME_FILE);
   for (const theme of REQUIRED_THEMES) {
-    if (!combinedPackages.includes(theme)) {
-      fail(`Runtime theme packages must expose ${theme}.`);
+    if (!themePackage.includes(`"${theme}":`)) {
+      fail(`Theme package must expose ${theme}.`);
     }
   }
 }

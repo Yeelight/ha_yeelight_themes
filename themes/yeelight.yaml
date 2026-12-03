@@ -339,6 +339,16 @@
   yl-state-good-color: "#3DDC97"
   yl-state-warn-color: "#FFC56D"
   yl-state-danger-color: "#FF6B6B"
+  # 只声明 modes.dark，不声明 modes.light：HA 前端据此把 darkMode 判为 true，
+  # 让 color-scheme 与原生组件的深色语义跟着生效（纯深色主题不该被当浅色渲染）。
+  modes:
+    dark:
+      primary-color: "#FFC56D"
+      accent-color: "#4DA3FF"
+      primary-background-color: "#111318"
+      card-background-color: "#1B1E25"
+      ha-card-background: "#1B1E25"
+      primary-text-color: "#F7F2EA"
 
 "Yeelight Panel":
   primary-color: "#FFB84D"
@@ -510,6 +520,16 @@
   yl-state-good-color: "#3DDC97"
   yl-state-warn-color: "#FFC56D"
   yl-state-danger-color: "#FF6B6B"
+  # 只声明 modes.dark，不声明 modes.light：HA 前端据此把 darkMode 判为 true，
+  # 让 color-scheme 与原生组件的深色语义跟着生效（纯深色主题不该被当浅色渲染）。
+  modes:
+    dark:
+      primary-color: "#FFB84D"
+      accent-color: "#4DA3FF"
+      primary-background-color: "#0F1115"
+      card-background-color: "#1C1F26"
+      ha-card-background: "#1C1F26"
+      primary-text-color: "#FFFFFF"
 
 "Yeelight Classic Light":
   primary-color: "#4A90E2"
@@ -852,6 +872,16 @@
   yl-state-good-color: "#2ECC71"
   yl-state-warn-color: "#F39C12"
   yl-state-danger-color: "#E74C3C"
+  # 只声明 modes.dark，不声明 modes.light：HA 前端据此把 darkMode 判为 true，
+  # 让 color-scheme 与原生组件的深色语义跟着生效（纯深色主题不该被当浅色渲染）。
+  modes:
+    dark:
+      primary-color: "#5B9BD5"
+      accent-color: "#5B9BD5"
+      primary-background-color: "#1A1D23"
+      card-background-color: "#23262D"
+      ha-card-background: "#23262D"
+      primary-text-color: "#E8EAED"
 
 "Yeelight Minimal":
   primary-color: "#FFB84D"

@@ -1,6 +1,6 @@
 {
   "name": "@yeelight/ha-yeelight-themes",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "description": "Maintenance scripts for the Yeelight Home Assistant theme package.",
   "type": "module",

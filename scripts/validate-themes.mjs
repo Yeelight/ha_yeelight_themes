@@ -16,6 +16,7 @@ const SCREENSHOT_REPORT_FILE = join(SCREENSHOTS_DIR, "ha-theme-screenshots.json"
 const NATIVE_CONTROL_REPORT_FILE = join(SCREENSHOTS_DIR, "ha-native-controls.json");
 const HACS_PR_BODY_FILE = join(ROOT, "docs/hacs-default-pr-body.md");
 const HACS_SUBMISSION_DOC_FILE = join(ROOT, "docs/hacs-default-submission.md");
+const PACKAGE_FILE = join(ROOT, "package.json");
 const DOCKERFILE = join(WORKSPACE_ROOT, "Dockerfile");
 const CONFIGURATION_FILE = join(WORKSPACE_ROOT, "config/configuration.yaml");
 const ENTRYPOINT_FILE = join(WORKSPACE_ROOT, "scripts/docker-entrypoint.sh");
@@ -49,6 +50,23 @@ const REQUIRED_NATIVE_CONTROL_SCREENSHOTS = [
 ];
 const REQUIRED_TOKENS = [
   "primary-color",
+  // 易来琥珀品牌色阶（11 档）：HA 2026.10 的 primary 语义 token 全部派生自它。
+  // 亮度阶梯镜像 HA 默认 primary 色阶，所以对比度与官方默认逐一相等。
+  "ha-color-primary-05",
+  "ha-color-primary-10",
+  "ha-color-primary-20",
+  "ha-color-primary-30",
+  "ha-color-primary-40",
+  "ha-color-primary-50",
+  "ha-color-primary-60",
+  "ha-color-primary-70",
+  "ha-color-primary-80",
+  "ha-color-primary-90",
+  "ha-color-primary-95",
+  // HA 2026.10 前端字面引用 18 处，此前 6 套主题全部缺失。
+  "state-unavailable-color",
+  // 自家卡片/户型图读 --yl-warm，此前靠代码 fallback。
+  "yl-warm",
   "accent-color",
   "dark-primary-color",
   "light-primary-color",
@@ -66,7 +84,6 @@ const REQUIRED_TOKENS = [
   "sidebar-background-color",
   "sidebar-icon-color",
   "sidebar-text-color",
-  "sidebar-selected-background-color",
   "sidebar-selected-icon-color",
   "sidebar-selected-text-color",
   "mdc-theme-primary",
@@ -75,10 +92,7 @@ const REQUIRED_TOKENS = [
   "mdc-theme-on-primary",
   "mdc-theme-on-surface",
   "md-sys-color-primary",
-  "md-sys-color-on-primary",
   "md-sys-color-surface",
-  "md-sys-color-surface-container",
-  "md-sys-color-surface-container-highest",
   "md-sys-color-on-surface",
   "md-sys-color-on-surface-variant",
   "md-sys-color-outline",
@@ -86,8 +100,6 @@ const REQUIRED_TOKENS = [
   "ha-color-form-background-disabled",
   "ha-color-border-neutral-loud",
   "ha-color-on-neutral-normal",
-  "ha-color-fill-primary-quiet-resting",
-  "ha-color-fill-primary-quiet-hover",
   "ha-dialog-surface-background",
   "wa-color-surface-raised",
   "wa-color-surface-border",
@@ -98,36 +110,9 @@ const REQUIRED_TOKENS = [
   "wa-color-danger-on-quiet",
   "wa-color-danger-fill-normal",
   "wa-color-danger-on-normal",
-  "mdc-select-fill-color",
-  "mdc-select-ink-color",
   "mdc-select-label-ink-color",
-  "mdc-select-dropdown-icon-color",
-  "mdc-select-idle-line-color",
-  "mdc-select-hover-line-color",
   "mdc-text-field-fill-color",
-  "mdc-text-field-ink-color",
   "mdc-text-field-label-ink-color",
-  "mdc-text-field-disabled-fill-color",
-  "md-filled-select-text-field-container-color",
-  "md-filled-select-text-field-input-text-color",
-  "md-filled-select-text-field-label-text-color",
-  "md-filled-select-text-field-trailing-icon-color",
-  "md-filled-text-field-container-color",
-  "md-filled-text-field-input-text-color",
-  "md-filled-text-field-label-text-color",
-  "md-filled-text-field-trailing-icon-color",
-  "ha-select-background",
-  "ha-select-text-color",
-  "ha-select-label-color",
-  "ha-select-dropdown-icon-color",
-  "ha-picker-field-background-color",
-  "ha-picker-field-input-color",
-  "ha-picker-field-label-color",
-  "ha-picker-field-icon-color",
-  "mdc-menu-surface-fill-color",
-  "mdc-menu-item-ink-color",
-  "mdc-list-item-primary-text-color",
-  "mdc-list-item-secondary-text-color",
   "input-fill-color",
   "input-ink-color",
   "input-label-ink-color",
@@ -135,67 +120,81 @@ const REQUIRED_TOKENS = [
   "switch-unchecked-color",
   "slider-color",
   "slider-secondary-color",
-  "paper-input-container-color",
-  "paper-input-container-focus-color",
-  "paper-button-ink-color",
   "paper-item-icon-color",
   "paper-item-icon-active-color",
   "state-icon-color",
-  "state-icon-active-color",
   "state-icon-unavailable-color",
   "state-light-active-color",
   "state-switch-active-color",
   "state-fan-active-color",
   "state-cover-active-color",
   "state-media_player-active-color",
-  "state-binary_sensor-on-color",
-  "state-lock-locked-color",
-  "state-alarm_control_panel-armed_away-color",
   "success-color",
   "warning-color",
   "error-color",
   "info-color",
   "ha-card-border-radius",
   "ha-card-box-shadow",
-  "yl-primary",
+  // yl-* 品牌伴侣变量只要求「两个扩展的源码里真的有人读」。
+  // yl-primary / yl-hero-glow-color / yl-room-image-tint / yl-scene-warm-color 已确认零读取方
+  // （两扩展 src/ 全量搜索无 var(--yl-...) 命中），故从必选清单移除；
+  // 其余 16 个都有真实消费点（base.ts / styles.ts / geometry-*.styles.ts / accents.ts）。
   "yl-accent",
+  "yl-accent-soft",
   "yl-surface",
   "yl-surface-soft",
+  "yl-surface-elevated",
   "yl-text",
   "yl-muted",
+  "yl-border",
   "yl-radius-card",
   "yl-card-shadow",
-  "yl-room-image-tint",
-  "yl-hero-glow-color",
-  "yl-scene-warm-color",
+  "yl-control-active-color",
+  "yl-control-idle-color",
+  "yl-state-good-color",
+  "yl-state-warn-color",
+  "yl-state-danger-color",
 ];
 
 const CONTROL_CONTRAST_CHECKS = [
+  // 表单输入（input-* 才是被真正读取的一层：fill 33 处、disabled-ink 12 处、idle-line 10 处、
+  // label-ink 10 处、hover-line / outlined-* 各 8 处、ink 8 处、dropdown-icon 5 处）
   ["input-fill-color", "input-ink-color", 4.5],
   ["input-fill-color", "input-label-ink-color", 3],
-  ["mdc-select-fill-color", "mdc-select-ink-color", 4.5],
-  ["mdc-select-fill-color", "mdc-select-label-ink-color", 3],
-  ["mdc-select-fill-color", "mdc-select-dropdown-icon-color", 3],
-  ["mdc-text-field-fill-color", "mdc-text-field-ink-color", 4.5],
+  // 不再检查 mdc-select-* 与 mdc-text-field-*：它们是 HA 把 input-* 重新导出成 MDC 名字的
+  // 转发层（bundle 里只有 --mdc-text-field-ink-color: var(--input-ink-color) 这类赋值，
+  // var(--mdc-*) 读取为 0），社区卡 0 次读取。主题覆盖转发层会被 HA 的赋值盖掉。
+  // 唯一例外 mdc-text-field-fill-color / mdc-text-field-label-ink-color 仍有真实读取（10 / 71 处），
+  // 且它们本身就是 input-* 的镜像，保留一条 label 对比度即可。
   ["mdc-text-field-fill-color", "mdc-text-field-label-ink-color", 3],
-  ["md-filled-select-text-field-container-color", "md-filled-select-text-field-input-text-color", 4.5],
-  ["md-filled-select-text-field-container-color", "md-filled-select-text-field-label-text-color", 3],
-  ["md-filled-select-text-field-container-color", "md-filled-select-text-field-trailing-icon-color", 3],
-  ["md-filled-text-field-container-color", "md-filled-text-field-input-text-color", 4.5],
-  ["md-filled-text-field-container-color", "md-filled-text-field-label-text-color", 3],
+  // mdc-select-label-ink-color 有 14 处真实读取（8 个组件的 [slot=overline] 规则：
+  // ha-form / ha-dialog / ha-button / ha-icon-button / ha-svg-icon / ha-hls-player /
+  // ha-top-app-bar-fixed / md-item），是 mdc-select-* 里唯一活着的键。
+  ["input-fill-color", "mdc-select-label-ink-color", 3],
+  // HA 新语义 token（表单与对话框）
   ["ha-color-form-background", "ha-color-on-neutral-normal", 4.5],
-  ["ha-picker-field-background-color", "ha-picker-field-input-color", 4.5],
-  ["ha-picker-field-background-color", "ha-picker-field-label-color", 3],
-  ["ha-picker-field-background-color", "ha-picker-field-icon-color", 3],
   ["wa-color-surface-raised", "wa-color-text-normal", 4.5],
   ["wa-color-surface-raised", "wa-color-text-quiet", 3],
-  ["mdc-menu-surface-fill-color", "mdc-menu-item-ink-color", 4.5],
-  ["mdc-menu-surface-fill-color", "mdc-list-item-primary-text-color", 4.5],
-  ["mdc-menu-surface-fill-color", "mdc-list-item-secondary-text-color", 3],
-  ["md-sys-color-surface-container-highest", "md-sys-color-on-surface", 4.5],
-  ["md-sys-color-surface-container-highest", "md-sys-color-on-surface-variant", 3],
-  ["primary-color", "mdc-theme-on-primary", 4.5],
-  ["md-sys-color-primary", "md-sys-color-on-primary", 4.5],
+  ["md-sys-color-surface", "md-sys-color-on-surface", 4.5],
+  ["md-sys-color-surface", "md-sys-color-on-surface-variant", 3],
+  // 不再检查 ["primary-color", "mdc-theme-on-primary"]：该 token 没有任何真实读取方。
+  // HA 2026.10 前端 bundle 里 var(--mdc-theme-on-primary) 读取 0 次，只有 5 处本地赋值
+  // （--mdc-theme-on-primary:var(--text-primary-color)，1 处在 ha-dropdown、4 处在 markdown 规则）；
+  // 社区卡里只有 mini-media-player 出现 2 次，也都是本地赋值
+  // （--mdc-theme-on-primary: var(--mmp-text-color)）。主题写在 documentElement 上的声明不生效。
+  // 真正决定「品牌底色上放什么字」的是 --ha-color-on-primary-loud（HA 派生为 --white-color，恒定），
+  // 其对比度由 assertBrandRamp 的「40 档承白字 ≥ 3」单独把关，这里不再重复。
+  // 选中态与链接
+  // --primary-color 在 HA 2026.10 前端被当作文字色用了 550 处（a{color:var(--primary-color)}、
+  // 选中项、徽标、聚焦标签），同时是填充色（开关/滑杆/按钮/页签指示条，104 处）。
+  // 它必须双向可读：作文字落在卡片底 ≥ 3（WCAG 1.4.11 非正文要求 3:1），
+  // 作填充承白字 ≥ 3。HA 默认 #009AC7 两项同为 3.26，镜像 40 档 #C87E00 完全相同。
+  // 不用 4.5：HA 官方自身 light 模式 on-primary-normal(40)/fill-primary-normal-resting(90)
+  // 只有 2.86，4.5 门禁会把主色档压成深褐、丢掉品牌琥珀。
+  ["card-background-color", "primary-color", 3],
+  // fill-primary-quiet-resting 由色阶 95 档派生（不再要求主题显式声明），
+  // 这里直接用档位自证：40 档文字落在 95 档底上 = 3.04。
+  ["ha-color-primary-95", "ha-color-primary-40", 3],
 ];
 
 function fail(message) {
@@ -450,6 +449,7 @@ function assertThemeTokens() {
         fail(`${label} is missing required tokens: ${missing.join(", ")}`);
       }
       assertControlContrast(label, tokens, values);
+      assertBrandRamp(label, tokens, values, rampKindFor(name));
     }
   }
 }
@@ -472,6 +472,94 @@ function assertControlContrast(label, tokens, values) {
           `expected at least ${minimum}. Values: ${background} / ${foreground}`
       );
     }
+  }
+}
+
+// 品牌色阶专项校验。
+//
+// 不对色阶档位之间做 WCAG 4.5 门禁：HA 2026.10 官方默认主题在 light 模式下
+// on-primary-normal(40) / fill-primary-normal-resting(90) 只有 2.85，本身就不达 AA。
+// 本主题采用「亮度阶梯镜像」方案 —— 每档相对亮度与 HA 默认逐一相等，只换色相，
+// 因此 12 组 primary 语义取色的对比度与官方默认逐一相等（零回退）。
+// 若此处加 4.5 门禁，等于要求色阶比官方默认更暗，会把主色档压成深褐、丢掉品牌琥珀。
+// 因此这里只校验色阶自身成立：11 档齐全、相对亮度严格单调递增、色相落在琥珀区间。
+const BRAND_RAMP_STEPS = ["05", "10", "20", "30", "40", "50", "60", "70", "80", "90", "95"];
+
+// 每套主题的色阶色相区间。
+// Classic 两套是「从旧 Lucore 主题整理而来的蓝色主题」（README 明确如此定位），
+// 装琥珀色阶会让所有 HA 原生控件变琥珀，而 --primary-color / --yl-accent 是蓝色 ——
+// 同一页面出现两套主色，正是本轮要消灭的缺陷，只是方向相反。
+const RAMP_HUES = {
+  amber: { min: 30, max: 45, text: "amber 30°-45°" },
+  blue: { min: 200, max: 220, text: "blue 200°-220°" },
+};
+
+function rampKindFor(themeName) {
+  return themeName.includes("Classic") ? "blue" : "amber";
+}
+
+function assertBrandRamp(label, tokens, values, kind = "amber") {
+  const hueRange = RAMP_HUES[kind] || RAMP_HUES.amber;
+  const missing = BRAND_RAMP_STEPS.filter((s) => !tokens.has(`ha-color-primary-${s}`));
+  if (missing.length > 0) {
+    fail(`${label} is missing brand ramp steps: ${missing.join(", ")}`);
+  }
+
+  const lums = BRAND_RAMP_STEPS.map((s) => {
+    const color = parseCssColor(values.get(`ha-color-primary-${s}`));
+    if (!color) {
+      fail(`${label} has non-static brand ramp color at step ${s}: ${values.get(`ha-color-primary-${s}`)}`);
+    }
+    return { step: s, lum: relativeLuminance(color), color };
+  });
+
+  for (let i = 1; i < lums.length; i += 1) {
+    if (!(lums[i].lum > lums[i - 1].lum)) {
+      fail(
+        `${label} brand ramp is not monotonic at step ${lums[i].step}: ` +
+          `${lums[i - 1].lum.toFixed(4)} -> ${lums[i].lum.toFixed(4)}`
+      );
+    }
+  }
+
+  // 色相必须落在琥珀区间（30°–45°），否则品牌调性丢失。
+  for (const { step, color } of lums) {
+    const max = Math.max(color.r, color.g, color.b);
+    const min = Math.min(color.r, color.g, color.b);
+    if (max - min < 8) {
+      continue; // 极暗/极亮档本就接近中性灰，跳过
+    }
+    const d = max - min;
+    let hue;
+    if (max === color.r) {
+      hue = ((color.g - color.b) / d) % 6;
+    } else if (max === color.g) {
+      hue = (color.b - color.r) / d + 2;
+    } else {
+      hue = (color.r - color.g) / d + 4;
+    }
+    hue = (hue * 60 + 360) % 360;
+    if (hue < hueRange.min || hue > hueRange.max) {
+      fail(`${label} brand ramp step ${step} hue is ${hue.toFixed(0)}°, expected ${hueRange.text}.`);
+    }
+  }
+
+  // 镜像保证：40 档必须能承白字（HA fill-loud-resting 恒为 40 且上放白字）。
+  const loud = lums.find((l) => l.step === "40");
+  const onLoud = (1.0 + 0.05) / (loud.lum + 0.05);
+  if (onLoud < 3) {
+    fail(`${label} brand ramp step 40 cannot carry white text: contrast ${onLoud.toFixed(2)} < 3.`);
+  }
+
+  // 品牌一致性：--yl-accent 必须与 --primary-color 同值。
+  // 这两个变量各有一批消费点（--yl-accent 被 base.ts / styles.ts / geometry-*.styles.ts 读，
+  // 其中 40+ 处是 color: / outline: / border-color:，需要 ≥3:1），
+  // 而 --primary-color 在 HA 2026.10 前端被当作文字色用了 550 处、作填充色 104 处。
+  // 两者不同值 = 同一页面出现两套主色，正是本轮要消灭的品牌断裂。
+  const primary = (values.get("primary-color") || "").trim().toLowerCase();
+  const accent = (values.get("yl-accent") || "").trim().toLowerCase();
+  if (primary && accent && primary !== accent) {
+    fail(`${label} brand split: yl-accent ${accent} must equal primary-color ${primary}.`);
   }
 }
 
@@ -601,8 +689,10 @@ function assertHacsSubmissionDocs() {
   if (!body.includes("## Checklist") || !body.includes("## Links")) {
     fail("HACS PR body template must keep the upstream Checklist and Links sections.");
   }
-  if (!body.includes("hacs.xyz/docs/publish/action") || !body.includes("releases/tag/v1.0.2")) {
-    fail("HACS PR body template must include validation action and release links.");
+  // release tag 必须与 package.json 的 version 同步，避免 bump 版本后 PR 正文还指向旧 tag。
+  const { version } = JSON.parse(readText(PACKAGE_FILE));
+  if (!body.includes("hacs.xyz/docs/publish/action") || !body.includes(`releases/tag/v${version}`)) {
+    fail(`HACS PR body template must include validation action and the current release link (releases/tag/v${version}).`);
   }
   if (!/actions\/runs\/(\d+|TODO)>/.test(body)) {
     fail("HACS PR body template must include a successful HACS action run link or TODO while preparing the next release.");

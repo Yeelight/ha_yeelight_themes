@@ -1,24 +1,24 @@
 {
-  "capturedAt": "2026-06-21T04:49:47.302Z",
+  "capturedAt": "2026-12-05T08:48:21.234Z",
   "haUrl": "http://localhost:18124",
-  "profilePath": "/profile/general",
+  "profilePath": "/config/backup/settings",
   "themes": [
     {
       "theme": "Yeelight Dark",
-      "url": "http://localhost:18124/profile/general",
+      "url": "http://localhost:18124/config/backup/settings",
       "activeTheme": "Yeelight Dark",
       "selectedTheme": {
         "theme": "Yeelight Dark"
       },
       "counts": {
-        "select": 7,
-        "pickerField": 8,
-        "dropdown": 7,
-        "dropdownItem": 62
+        "select": 3,
+        "pickerField": 3,
+        "dropdown": 3,
+        "dropdownItem": 8
       },
       "document": {
         "tag": "html",
-        "text": "Profile – Home Assistantbody{font-family:Roboto,Noto,sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing",
+        "text": "备份 – Home Assistant!function(){const e=\"ha_cache_bust\",t=new RegExp(\"/frontend_(?:latest|es5)/[^/?#]+\\\\.[0-9a-f]{8,}\\\\.j",
         "color": "rgb(247, 242, 234)",
         "backgroundColor": "rgb(17, 19, 24)",
         "borderColor": "rgb(247, 242, 234)",
@@ -31,10 +31,10 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#F7F2EA",
           "--wa-color-text-quiet": "#B7B0A6",
-          "--mdc-select-fill-color": "#1B1E25",
-          "--mdc-select-ink-color": "#F7F2EA",
-          "--md-filled-select-text-field-container-color": "#1B1E25",
-          "--md-filled-select-text-field-input-text-color": "#F7F2EA"
+          "--mdc-select-label-ink-color": "#B7B0A6",
+          "--input-fill-color": "#1B1E25",
+          "--input-ink-color": "#F7F2EA",
+          "--input-label-ink-color": "#B7B0A6"
         }
       },
       "select": {
@@ -52,10 +52,10 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#F7F2EA",
           "--wa-color-text-quiet": "#B7B0A6",
-          "--mdc-select-fill-color": "#1B1E25",
-          "--mdc-select-ink-color": "#F7F2EA",
-          "--md-filled-select-text-field-container-color": "#1B1E25",
-          "--md-filled-select-text-field-input-text-color": "#F7F2EA"
+          "--mdc-select-label-ink-color": "#B7B0A6",
+          "--input-fill-color": "#1B1E25",
+          "--input-ink-color": "#F7F2EA",
+          "--input-label-ink-color": "#B7B0A6"
         }
       },
       "pickerField": {
@@ -73,15 +73,15 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#F7F2EA",
           "--wa-color-text-quiet": "#B7B0A6",
-          "--mdc-select-fill-color": "#1B1E25",
-          "--mdc-select-ink-color": "#F7F2EA",
-          "--md-filled-select-text-field-container-color": "#1B1E25",
-          "--md-filled-select-text-field-input-text-color": "#F7F2EA"
+          "--mdc-select-label-ink-color": "#B7B0A6",
+          "--input-fill-color": "#1B1E25",
+          "--input-ink-color": "#F7F2EA",
+          "--input-label-ink-color": "#B7B0A6"
         }
       },
       "dropdown": {
         "tag": "ha-dropdown",
-        "text": "Use default theme        Home Assistant        Catppuccin Auto Latte Frappe        Catppuccin Auto Latte Macchiato      ",
+        "text": "永不        每天        自定义天",
         "color": "rgb(247, 242, 234)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(247, 242, 234)",
@@ -94,15 +94,15 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#F7F2EA",
           "--wa-color-text-quiet": "#B7B0A6",
-          "--mdc-select-fill-color": "#1B1E25",
-          "--mdc-select-ink-color": "#F7F2EA",
-          "--md-filled-select-text-field-container-color": "#1B1E25",
-          "--md-filled-select-text-field-input-text-color": "#F7F2EA"
+          "--mdc-select-label-ink-color": "#B7B0A6",
+          "--input-fill-color": "#1B1E25",
+          "--input-ink-color": "#F7F2EA",
+          "--input-label-ink-color": "#B7B0A6"
         }
       },
       "dropdownItem": {
         "tag": "ha-dropdown-item",
-        "text": "Use default theme",
+        "text": "永不",
         "color": "rgb(247, 242, 234)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(247, 242, 234)",
@@ -115,37 +115,37 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#F7F2EA",
           "--wa-color-text-quiet": "#B7B0A6",
-          "--mdc-select-fill-color": "#1B1E25",
-          "--mdc-select-ink-color": "#F7F2EA",
-          "--md-filled-select-text-field-container-color": "#1B1E25",
-          "--md-filled-select-text-field-input-text-color": "#F7F2EA"
+          "--mdc-select-label-ink-color": "#B7B0A6",
+          "--input-fill-color": "#1B1E25",
+          "--input-ink-color": "#F7F2EA",
+          "--input-label-ink-color": "#B7B0A6"
         }
       },
       "contrast": {
         "document:--ha-color-form-background/--ha-color-on-neutral-normal": 14.96695643461912,
         "document:--wa-color-surface-raised/--wa-color-text-normal": 14.96695643461912,
         "document:--wa-color-surface-raised/--wa-color-text-quiet": 7.7633224574395605,
-        "select:--mdc-select-fill-color/--mdc-select-ink-color": 14.96695643461912,
-        "select:--md-filled-select-text-field-container-color/--md-filled-select-text-field-input-text-color": 14.96695643461912
+        "select:--input-fill-color/--input-ink-color": 14.96695643461912,
+        "select:--input-fill-color/--mdc-select-label-ink-color": 7.7633224574395605
       },
       "screenshot": "assets/screenshots/native-controls-yeelight-dark.png"
     },
     {
       "theme": "Yeelight Panel",
-      "url": "http://localhost:18124/profile/general",
+      "url": "http://localhost:18124/config/backup/settings",
       "activeTheme": "Yeelight Panel",
       "selectedTheme": {
         "theme": "Yeelight Panel"
       },
       "counts": {
-        "select": 7,
-        "pickerField": 8,
-        "dropdown": 7,
-        "dropdownItem": 62
+        "select": 3,
+        "pickerField": 3,
+        "dropdown": 3,
+        "dropdownItem": 8
       },
       "document": {
         "tag": "html",
-        "text": "Profile – Home Assistantbody{font-family:Roboto,Noto,sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing",
+        "text": "备份 – Home Assistant!function(){const e=\"ha_cache_bust\",t=new RegExp(\"/frontend_(?:latest|es5)/[^/?#]+\\\\.[0-9a-f]{8,}\\\\.j",
         "color": "rgb(255, 255, 255)",
         "backgroundColor": "rgb(15, 17, 21)",
         "borderColor": "rgb(255, 255, 255)",
@@ -158,10 +158,10 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#FFFFFF",
           "--wa-color-text-quiet": "#D7D0C5",
-          "--mdc-select-fill-color": "#1C1F26",
-          "--mdc-select-ink-color": "#FFFFFF",
-          "--md-filled-select-text-field-container-color": "#1C1F26",
-          "--md-filled-select-text-field-input-text-color": "#FFFFFF"
+          "--mdc-select-label-ink-color": "#D7D0C5",
+          "--input-fill-color": "#1C1F26",
+          "--input-ink-color": "#FFFFFF",
+          "--input-label-ink-color": "#D7D0C5"
         }
       },
       "select": {
@@ -179,10 +179,10 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#FFFFFF",
           "--wa-color-text-quiet": "#D7D0C5",
-          "--mdc-select-fill-color": "#1C1F26",
-          "--mdc-select-ink-color": "#FFFFFF",
-          "--md-filled-select-text-field-container-color": "#1C1F26",
-          "--md-filled-select-text-field-input-text-color": "#FFFFFF"
+          "--mdc-select-label-ink-color": "#D7D0C5",
+          "--input-fill-color": "#1C1F26",
+          "--input-ink-color": "#FFFFFF",
+          "--input-label-ink-color": "#D7D0C5"
         }
       },
       "pickerField": {
@@ -200,15 +200,15 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#FFFFFF",
           "--wa-color-text-quiet": "#D7D0C5",
-          "--mdc-select-fill-color": "#1C1F26",
-          "--mdc-select-ink-color": "#FFFFFF",
-          "--md-filled-select-text-field-container-color": "#1C1F26",
-          "--md-filled-select-text-field-input-text-color": "#FFFFFF"
+          "--mdc-select-label-ink-color": "#D7D0C5",
+          "--input-fill-color": "#1C1F26",
+          "--input-ink-color": "#FFFFFF",
+          "--input-label-ink-color": "#D7D0C5"
         }
       },
       "dropdown": {
         "tag": "ha-dropdown",
-        "text": "Use default theme        Home Assistant        Catppuccin Auto Latte Frappe        Catppuccin Auto Latte Macchiato      ",
+        "text": "永不        每天        自定义天",
         "color": "rgb(255, 255, 255)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(255, 255, 255)",
@@ -221,15 +221,15 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#FFFFFF",
           "--wa-color-text-quiet": "#D7D0C5",
-          "--mdc-select-fill-color": "#1C1F26",
-          "--mdc-select-ink-color": "#FFFFFF",
-          "--md-filled-select-text-field-container-color": "#1C1F26",
-          "--md-filled-select-text-field-input-text-color": "#FFFFFF"
+          "--mdc-select-label-ink-color": "#D7D0C5",
+          "--input-fill-color": "#1C1F26",
+          "--input-ink-color": "#FFFFFF",
+          "--input-label-ink-color": "#D7D0C5"
         }
       },
       "dropdownItem": {
         "tag": "ha-dropdown-item",
-        "text": "Use default theme",
+        "text": "永不",
         "color": "rgb(255, 255, 255)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(255, 255, 255)",
@@ -242,37 +242,37 @@
           "--wa-color-surface-border": "#3A3F49",
           "--wa-color-text-normal": "#FFFFFF",
           "--wa-color-text-quiet": "#D7D0C5",
-          "--mdc-select-fill-color": "#1C1F26",
-          "--mdc-select-ink-color": "#FFFFFF",
-          "--md-filled-select-text-field-container-color": "#1C1F26",
-          "--md-filled-select-text-field-input-text-color": "#FFFFFF"
+          "--mdc-select-label-ink-color": "#D7D0C5",
+          "--input-fill-color": "#1C1F26",
+          "--input-ink-color": "#FFFFFF",
+          "--input-label-ink-color": "#D7D0C5"
         }
       },
       "contrast": {
         "document:--ha-color-form-background/--ha-color-on-neutral-normal": 16.49182723001865,
         "document:--wa-color-surface-raised/--wa-color-text-normal": 16.49182723001865,
         "document:--wa-color-surface-raised/--wa-color-text-quiet": 10.77309623211165,
-        "select:--mdc-select-fill-color/--mdc-select-ink-color": 16.49182723001865,
-        "select:--md-filled-select-text-field-container-color/--md-filled-select-text-field-input-text-color": 16.49182723001865
+        "select:--input-fill-color/--input-ink-color": 16.49182723001865,
+        "select:--input-fill-color/--mdc-select-label-ink-color": 10.77309623211165
       },
       "screenshot": "assets/screenshots/native-controls-yeelight-panel.png"
     },
     {
       "theme": "Yeelight Classic Dark",
-      "url": "http://localhost:18124/profile/general",
+      "url": "http://localhost:18124/config/backup/settings",
       "activeTheme": "Yeelight Classic Dark",
       "selectedTheme": {
         "theme": "Yeelight Classic Dark"
       },
       "counts": {
-        "select": 7,
-        "pickerField": 8,
-        "dropdown": 7,
-        "dropdownItem": 62
+        "select": 3,
+        "pickerField": 3,
+        "dropdown": 3,
+        "dropdownItem": 8
       },
       "document": {
         "tag": "html",
-        "text": "Profile – Home Assistantbody{font-family:Roboto,Noto,sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing",
+        "text": "备份 – Home Assistant!function(){const e=\"ha_cache_bust\",t=new RegExp(\"/frontend_(?:latest|es5)/[^/?#]+\\\\.[0-9a-f]{8,}\\\\.j",
         "color": "rgb(232, 234, 237)",
         "backgroundColor": "rgb(26, 29, 35)",
         "borderColor": "rgb(232, 234, 237)",
@@ -285,10 +285,10 @@
           "--wa-color-surface-border": "#3A404A",
           "--wa-color-text-normal": "#E8EAED",
           "--wa-color-text-quiet": "#A7AFB8",
-          "--mdc-select-fill-color": "#23262D",
-          "--mdc-select-ink-color": "#E8EAED",
-          "--md-filled-select-text-field-container-color": "#23262D",
-          "--md-filled-select-text-field-input-text-color": "#E8EAED"
+          "--mdc-select-label-ink-color": "#A7AFB8",
+          "--input-fill-color": "#23262D",
+          "--input-ink-color": "#E8EAED",
+          "--input-label-ink-color": "#A7AFB8"
         }
       },
       "select": {
@@ -306,10 +306,10 @@
           "--wa-color-surface-border": "#3A404A",
           "--wa-color-text-normal": "#E8EAED",
           "--wa-color-text-quiet": "#A7AFB8",
-          "--mdc-select-fill-color": "#23262D",
-          "--mdc-select-ink-color": "#E8EAED",
-          "--md-filled-select-text-field-container-color": "#23262D",
-          "--md-filled-select-text-field-input-text-color": "#E8EAED"
+          "--mdc-select-label-ink-color": "#A7AFB8",
+          "--input-fill-color": "#23262D",
+          "--input-ink-color": "#E8EAED",
+          "--input-label-ink-color": "#A7AFB8"
         }
       },
       "pickerField": {
@@ -327,15 +327,15 @@
           "--wa-color-surface-border": "#3A404A",
           "--wa-color-text-normal": "#E8EAED",
           "--wa-color-text-quiet": "#A7AFB8",
-          "--mdc-select-fill-color": "#23262D",
-          "--mdc-select-ink-color": "#E8EAED",
-          "--md-filled-select-text-field-container-color": "#23262D",
-          "--md-filled-select-text-field-input-text-color": "#E8EAED"
+          "--mdc-select-label-ink-color": "#A7AFB8",
+          "--input-fill-color": "#23262D",
+          "--input-ink-color": "#E8EAED",
+          "--input-label-ink-color": "#A7AFB8"
         }
       },
       "dropdown": {
         "tag": "ha-dropdown",
-        "text": "Use default theme        Home Assistant        Catppuccin Auto Latte Frappe        Catppuccin Auto Latte Macchiato      ",
+        "text": "永不        每天        自定义天",
         "color": "rgb(232, 234, 237)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(232, 234, 237)",
@@ -348,15 +348,15 @@
           "--wa-color-surface-border": "#3A404A",
           "--wa-color-text-normal": "#E8EAED",
           "--wa-color-text-quiet": "#A7AFB8",
-          "--mdc-select-fill-color": "#23262D",
-          "--mdc-select-ink-color": "#E8EAED",
-          "--md-filled-select-text-field-container-color": "#23262D",
-          "--md-filled-select-text-field-input-text-color": "#E8EAED"
+          "--mdc-select-label-ink-color": "#A7AFB8",
+          "--input-fill-color": "#23262D",
+          "--input-ink-color": "#E8EAED",
+          "--input-label-ink-color": "#A7AFB8"
         }
       },
       "dropdownItem": {
         "tag": "ha-dropdown-item",
-        "text": "Use default theme",
+        "text": "永不",
         "color": "rgb(232, 234, 237)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(232, 234, 237)",
@@ -369,39 +369,39 @@
           "--wa-color-surface-border": "#3A404A",
           "--wa-color-text-normal": "#E8EAED",
           "--wa-color-text-quiet": "#A7AFB8",
-          "--mdc-select-fill-color": "#23262D",
-          "--mdc-select-ink-color": "#E8EAED",
-          "--md-filled-select-text-field-container-color": "#23262D",
-          "--md-filled-select-text-field-input-text-color": "#E8EAED"
+          "--mdc-select-label-ink-color": "#A7AFB8",
+          "--input-fill-color": "#23262D",
+          "--input-ink-color": "#E8EAED",
+          "--input-label-ink-color": "#A7AFB8"
         }
       },
       "contrast": {
         "document:--ha-color-form-background/--ha-color-on-neutral-normal": 12.565369243295569,
         "document:--wa-color-surface-raised/--wa-color-text-normal": 12.565369243295569,
         "document:--wa-color-surface-raised/--wa-color-text-quiet": 6.827641399046389,
-        "select:--mdc-select-fill-color/--mdc-select-ink-color": 12.565369243295569,
-        "select:--md-filled-select-text-field-container-color/--md-filled-select-text-field-input-text-color": 12.565369243295569
+        "select:--input-fill-color/--input-ink-color": 12.565369243295569,
+        "select:--input-fill-color/--mdc-select-label-ink-color": 6.827641399046389
       },
       "screenshot": "assets/screenshots/native-controls-yeelight-classic-dark.png"
     },
     {
       "theme": "Yeelight Minimal",
       "dark": true,
-      "url": "http://localhost:18124/profile/general",
+      "url": "http://localhost:18124/config/backup/settings",
       "activeTheme": "Yeelight Minimal",
       "selectedTheme": {
         "theme": "Yeelight Minimal",
         "dark": true
       },
       "counts": {
-        "select": 7,
-        "pickerField": 8,
-        "dropdown": 7,
-        "dropdownItem": 62
+        "select": 3,
+        "pickerField": 3,
+        "dropdown": 3,
+        "dropdownItem": 8
       },
       "document": {
         "tag": "html",
-        "text": "Profile – Home Assistantbody{font-family:Roboto,Noto,sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing",
+        "text": "备份 – Home Assistant!function(){const e=\"ha_cache_bust\",t=new RegExp(\"/frontend_(?:latest|es5)/[^/?#]+\\\\.[0-9a-f]{8,}\\\\.j",
         "color": "rgb(242, 240, 234)",
         "backgroundColor": "rgb(18, 20, 22)",
         "borderColor": "rgb(242, 240, 234)",
@@ -414,10 +414,10 @@
           "--wa-color-surface-border": "#3B4048",
           "--wa-color-text-normal": "#F2F0EA",
           "--wa-color-text-quiet": "#B6B1A8",
-          "--mdc-select-fill-color": "#1B1E22",
-          "--mdc-select-ink-color": "#F2F0EA",
-          "--md-filled-select-text-field-container-color": "#1B1E22",
-          "--md-filled-select-text-field-input-text-color": "#F2F0EA"
+          "--mdc-select-label-ink-color": "#B6B1A8",
+          "--input-fill-color": "#1B1E22",
+          "--input-ink-color": "#F2F0EA",
+          "--input-label-ink-color": "#B6B1A8"
         }
       },
       "select": {
@@ -435,10 +435,10 @@
           "--wa-color-surface-border": "#3B4048",
           "--wa-color-text-normal": "#F2F0EA",
           "--wa-color-text-quiet": "#B6B1A8",
-          "--mdc-select-fill-color": "#1B1E22",
-          "--mdc-select-ink-color": "#F2F0EA",
-          "--md-filled-select-text-field-container-color": "#1B1E22",
-          "--md-filled-select-text-field-input-text-color": "#F2F0EA"
+          "--mdc-select-label-ink-color": "#B6B1A8",
+          "--input-fill-color": "#1B1E22",
+          "--input-ink-color": "#F2F0EA",
+          "--input-label-ink-color": "#B6B1A8"
         }
       },
       "pickerField": {
@@ -456,15 +456,15 @@
           "--wa-color-surface-border": "#3B4048",
           "--wa-color-text-normal": "#F2F0EA",
           "--wa-color-text-quiet": "#B6B1A8",
-          "--mdc-select-fill-color": "#1B1E22",
-          "--mdc-select-ink-color": "#F2F0EA",
-          "--md-filled-select-text-field-container-color": "#1B1E22",
-          "--md-filled-select-text-field-input-text-color": "#F2F0EA"
+          "--mdc-select-label-ink-color": "#B6B1A8",
+          "--input-fill-color": "#1B1E22",
+          "--input-ink-color": "#F2F0EA",
+          "--input-label-ink-color": "#B6B1A8"
         }
       },
       "dropdown": {
         "tag": "ha-dropdown",
-        "text": "Use default theme        Home Assistant        Catppuccin Auto Latte Frappe        Catppuccin Auto Latte Macchiato      ",
+        "text": "永不        每天        自定义天",
         "color": "rgb(242, 240, 234)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(242, 240, 234)",
@@ -477,15 +477,15 @@
           "--wa-color-surface-border": "#3B4048",
           "--wa-color-text-normal": "#F2F0EA",
           "--wa-color-text-quiet": "#B6B1A8",
-          "--mdc-select-fill-color": "#1B1E22",
-          "--mdc-select-ink-color": "#F2F0EA",
-          "--md-filled-select-text-field-container-color": "#1B1E22",
-          "--md-filled-select-text-field-input-text-color": "#F2F0EA"
+          "--mdc-select-label-ink-color": "#B6B1A8",
+          "--input-fill-color": "#1B1E22",
+          "--input-ink-color": "#F2F0EA",
+          "--input-label-ink-color": "#B6B1A8"
         }
       },
       "dropdownItem": {
         "tag": "ha-dropdown-item",
-        "text": "Use default theme",
+        "text": "永不",
         "color": "rgb(242, 240, 234)",
         "backgroundColor": "rgba(0, 0, 0, 0)",
         "borderColor": "rgb(242, 240, 234)",
@@ -498,18 +498,18 @@
           "--wa-color-surface-border": "#3B4048",
           "--wa-color-text-normal": "#F2F0EA",
           "--wa-color-text-quiet": "#B6B1A8",
-          "--mdc-select-fill-color": "#1B1E22",
-          "--mdc-select-ink-color": "#F2F0EA",
-          "--md-filled-select-text-field-container-color": "#1B1E22",
-          "--md-filled-select-text-field-input-text-color": "#F2F0EA"
+          "--mdc-select-label-ink-color": "#B6B1A8",
+          "--input-fill-color": "#1B1E22",
+          "--input-ink-color": "#F2F0EA",
+          "--input-label-ink-color": "#B6B1A8"
         }
       },
       "contrast": {
         "document:--ha-color-form-background/--ha-color-on-neutral-normal": 14.678537811905342,
         "document:--wa-color-surface-raised/--wa-color-text-normal": 14.678537811905342,
         "document:--wa-color-surface-raised/--wa-color-text-quiet": 7.840706637373871,
-        "select:--mdc-select-fill-color/--mdc-select-ink-color": 14.678537811905342,
-        "select:--md-filled-select-text-field-container-color/--md-filled-select-text-field-input-text-color": 14.678537811905342
+        "select:--input-fill-color/--input-ink-color": 14.678537811905342,
+        "select:--input-fill-color/--mdc-select-label-ink-color": 7.840706637373871
       },
       "screenshot": "assets/screenshots/native-controls-yeelight-minimal.png"
     }

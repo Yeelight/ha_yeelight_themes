@@ -25,9 +25,11 @@ Yeelight 品牌的 Home Assistant 主题包。它是 Yeelight 卡片和中枢面
 ## 功能特性
 
 - Yeelight Light、Yeelight Dark、Yeelight Panel、Yeelight Classic Light、Yeelight Classic Dark、Yeelight Minimal 六套主题
+- 每套主题内嵌 11 档品牌色阶（`ha-color-primary-05` … `95`）。色阶用「亮度阶梯镜像」生成：每档相对亮度与 Home Assistant 官方默认色阶逐一相等，只换色相（琥珀四套 38°、Classic 两套 210°）。因此 12 组 primary 语义取色（填充、描边、链接、选中态等）的 WCAG 对比度与官方默认完全一致，不会因为换品牌色而降低可读性
 - 覆盖 HA 原生卡片、弹窗、按钮、选择框、输入框、开关、滑块和侧边栏变量
 - 覆盖灯、开关、风扇、窗帘、媒体播放器、门锁、警戒、更新等常见状态色
-- 提供 `yl-*` 变量给 Yeelight 卡片包复用
+- 提供 `yl-*` 变量给 Yeelight 卡片包复用；其中 `yl-accent` 与 `primary-color` 恒等，由校验脚本强制保证两处不会出现不同主色
+- 主题里只声明**确实有读取方**的变量。已删除的死变量见下方「变量取舍」
 - 不依赖自定义集成或 JavaScript 运行时
 
 ## 安装
@@ -78,10 +80,36 @@ frontend:
 | --- | --- |
 | 核心色 | `primary-color`、`accent-color`、`dark-primary-color`、`light-primary-color` |
 | 界面表面 | `primary-background-color`、`secondary-background-color`、`card-background-color`、`ha-card-background` |
-| 原生控件 | `ha-color-form-background`、`wa-color-surface-raised`、`mdc-select-fill-color`、`md-filled-select-text-field-container-color`、`input-fill-color` |
+| 原生控件 | `ha-color-form-background`、`wa-color-surface-raised`、`input-fill-color`、`input-ink-color`、`input-idle-line-color` |
 | 实体状态 | `state-light-active-color`、`state-switch-active-color`、`state-lock-locked-color`、`state-alarm_control_panel-armed_away-color` |
 | 反馈色 | `success-color`、`warning-color`、`error-color`、`info-color` |
-| Yeelight 卡片 | `yl-accent`、`yl-surface`、`yl-text`、`yl-muted`、`yl-radius-card`、`yl-card-shadow`、`yl-hero-glow-color` |
+| Yeelight 卡片 | `yl-accent`、`yl-warm`、`yl-surface`、`yl-text`、`yl-muted`、`yl-radius-card`、`yl-card-shadow` |
+
+### 变量取舍
+
+Home Assistant 官方文档明确说明：除少数几个变量外，其余主题变量都属于「不受支持」，行为可能随版本变化。因此本主题只声明**经实测确有读取方**的变量，判断依据是三处来源同时搜索 `var(--名称[, ])`：
+
+1. Home Assistant 前端 bundle（`/usr/local/lib/python3.14/site-packages/hass_frontend/frontend_latest/*.js`）
+2. 社区卡片包（mini-media-player、mushroom、bubble-card、button-card 等）
+3. Yeelight 自家两个前端扩展（`ha_yeelight_dashboard`、`ha_yeelight_cards`）
+
+注意判定必须用宽正则 `var\(\s*--名称\s*[,)]` 覆盖 `var(--名称, 回退值)` 形态 —— 严格正则 `var\(--名称\)` 会把大量活变量误判为死变量。另外「字符串在 bundle 里出现」不等于被读取：`--state-*` 是按 `--state-{域}-{device_class}-{状态}-color` 模板拼接的；`--mdc-theme-*` 与 `--mdc-select-*` 在 bundle 里只有赋值、没有 `var()` 读取。
+
+已确认删除的变量族：
+
+| 删除的变量 | 实测结论 |
+| --- | --- |
+| `mdc-select-*`（8 个） | bundle 只有赋值、`var()` 读取 0 次，社区卡 0 次 |
+| `mdc-text-field-*`（5 个零读取键） | 是 HA 把 `input-*` 重新导出成 MDC 名字的转发层；真正被读的是 `input-*`（10 个键全部活） |
+| `md-filled-select-text-field-*`、`md-filled-text-field-*`（8 个） | 零读取 |
+| `ha-select-*`、`ha-picker-field-*`（8 个） | 零读取 |
+| `md-sys-color-{on-primary,outline-variant,surface-container*}`（5 个） | 零读取 |
+| `paper-*`（8 个） | 已从 HA 默认主题与官方文档消失；仅保留 mini-media-player 仍在读的 9 个 |
+| `switch-checked-*` / `switch-unchecked-*` | 同上，仅 mini-media-player 读 |
+| `sidebar-selected-background-color` | 不在 HA 默认主题里 |
+| `state-icon-active-color`、`state-{binary_sensor-on,sensor-active,update-on,alarm_control_panel-disarmed,lock-*,alarm_control_panel-armed_away}-color` | 命名已过期；现代前端拼的是 `--state-{域}-{device_class}-{状态}-color` |
+
+未覆盖的变量家族：`--ha-switch-*`、`--ha-radio-*`、`--ha-checkbox-*`、`--ha-button-*`、`--ha-chip-*`、`--ha-list-*`、`--ha-tab-*`、`--ha-slider-*`、`--ha-ripple-*`、`--ha-tooltip-*`、`--ha-icon-button-*`。它们是**组件局部定义**，不在全局 `html{}` 规则里；主题只写入 `document.documentElement` 的内联样式，覆盖它们等于对所有组件（含社区卡片）全局强加。
 
 ## 发布验证
 

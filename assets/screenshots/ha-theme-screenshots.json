@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-06-21T04:49:19.291Z",
+  "capturedAt": "2026-12-05T08:36:25.684Z",
   "haUrl": "http://localhost:18124",
   "themes": [
     {
@@ -10,11 +10,11 @@
       },
       "hasTheme": true,
       "variables": {
-        "primaryColor": "#FFB84D",
+        "primaryColor": "#C87E00",
         "primaryBackgroundColor": "#F7F3EC",
         "cardBackgroundColor": "#FFFFFF",
         "haCardBorderRadius": "8px",
-        "ylPrimary": "#FFB84D"
+        "ylPrimary": "#C87E00"
       },
       "card": null,
       "screenshot": "assets/screenshots/yeelight-light.png"
@@ -27,11 +27,11 @@
       },
       "hasTheme": true,
       "variables": {
-        "primaryColor": "#FFC56D",
+        "primaryColor": "#FFA811",
         "primaryBackgroundColor": "#111318",
         "cardBackgroundColor": "#1B1E25",
         "haCardBorderRadius": "8px",
-        "ylPrimary": "#FFC56D"
+        "ylPrimary": "#FFA811"
       },
       "card": null,
       "screenshot": "assets/screenshots/yeelight-dark.png"
@@ -44,11 +44,11 @@
       },
       "hasTheme": true,
       "variables": {
-        "primaryColor": "#FFB84D",
+        "primaryColor": "#FFA811",
         "primaryBackgroundColor": "#0F1115",
         "cardBackgroundColor": "#1C1F26",
         "haCardBorderRadius": "8px",
-        "ylPrimary": "#FFC56D"
+        "ylPrimary": "#FFA811"
       },
       "card": null,
       "screenshot": "assets/screenshots/yeelight-panel.png"
@@ -61,11 +61,11 @@
       },
       "hasTheme": true,
       "variables": {
-        "primaryColor": "#4A90E2",
+        "primaryColor": "#208FFF",
         "primaryBackgroundColor": "#F5F7FA",
         "cardBackgroundColor": "#FFFFFF",
         "haCardBorderRadius": "8px",
-        "ylPrimary": "#4A90E2"
+        "ylPrimary": "#208FFF"
       },
       "card": null,
       "screenshot": "assets/screenshots/yeelight-classic-light.png"
@@ -78,11 +78,11 @@
       },
       "hasTheme": true,
       "variables": {
-        "primaryColor": "#5B9BD5",
+        "primaryColor": "#80BFFF",
         "primaryBackgroundColor": "#1A1D23",
         "cardBackgroundColor": "#23262D",
         "haCardBorderRadius": "8px",
-        "ylPrimary": "#5B9BD5"
+        "ylPrimary": "#80BFFF"
       },
       "card": null,
       "screenshot": "assets/screenshots/yeelight-classic-dark.png"
@@ -95,11 +95,11 @@
       },
       "hasTheme": true,
       "variables": {
-        "primaryColor": "#FFB84D",
+        "primaryColor": "#C87E00",
         "primaryBackgroundColor": "#FAFAF8",
         "cardBackgroundColor": "#FFFFFF",
         "haCardBorderRadius": "8px",
-        "ylPrimary": "#FFB84D"
+        "ylPrimary": "#C87E00"
       },
       "card": null,
       "screenshot": "assets/screenshots/yeelight-minimal.png"

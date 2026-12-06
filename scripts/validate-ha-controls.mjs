@@ -19,7 +19,10 @@ const HA_CONFIG_DIR = process.env.HA_CONFIG_DIR || DEFAULT_HA_CONFIG_DIR;
 const HA_RUNTIME_THEME_FILE = process.env.HA_RUNTIME_THEME_FILE || join(HA_CONFIG_DIR, "themes/yeelight.yaml");
 const HEADLESS = process.env.HEADLESS !== "0";
 const WAIT_TIMEOUT = Number(process.env.HA_CONTROL_TIMEOUT || 60_000);
-const PROFILE_PATH = process.env.HA_PROFILE_PATH || "/profile/general";
+// /profile/general 在 HA 2026.10 已不含任何 ha-select / ha-picker-field（实测只剩 1 个按钮 + 1 个图标按钮），
+// 而 bundle 里仍有 144 处 <ha-select 模板，归属 config(43) / dialogs(14) / profile(6) / lovelace(5) —— 它们在对话框里。
+// /config/backup/settings 是实测唯一同时渲染 ha-select(3) + ha-picker-field(3) + ha-dropdown-item(8) + ha-switch(3) 的页面。
+const PROFILE_PATH = process.env.HA_PROFILE_PATH || "/config/backup/settings";
 const THEME_CASES = [
   { name: "Yeelight Dark" },
   { name: "Yeelight Panel" },
@@ -194,10 +197,10 @@ async function sampleControls(page, themeCase) {
         "--wa-color-surface-border",
         "--wa-color-text-normal",
         "--wa-color-text-quiet",
-        "--mdc-select-fill-color",
-        "--mdc-select-ink-color",
-        "--md-filled-select-text-field-container-color",
-        "--md-filled-select-text-field-input-text-color",
+        "--mdc-select-label-ink-color",
+        "--input-fill-color",
+        "--input-ink-color",
+        "--input-label-ink-color",
       ];
       return {
         tag: element.localName,
@@ -251,8 +254,8 @@ async function sampleControls(page, themeCase) {
     ["document", "--ha-color-form-background", "--ha-color-on-neutral-normal", 4.5],
     ["document", "--wa-color-surface-raised", "--wa-color-text-normal", 4.5],
     ["document", "--wa-color-surface-raised", "--wa-color-text-quiet", 3],
-    ["select", "--mdc-select-fill-color", "--mdc-select-ink-color", 4.5],
-    ["select", "--md-filled-select-text-field-container-color", "--md-filled-select-text-field-input-text-color", 4.5],
+    ["select", "--input-fill-color", "--input-ink-color", 4.5],
+    ["select", "--input-fill-color", "--mdc-select-label-ink-color", 3],
   ];
 
   sample.contrast = {};

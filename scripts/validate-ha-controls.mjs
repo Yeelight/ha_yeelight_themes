@@ -12,6 +12,7 @@ const THEME_FILE = join(ROOT, "themes/yeelight.yaml");
 const HA_URL = (process.env.HA_URL || "http://localhost:18124").replace(/\/$/, "");
 const HA_USERNAME = process.env.HA_USERNAME;
 const HA_PASSWORD = process.env.HA_PASSWORD;
+const HA_STORAGE_STATE = process.env.HA_STORAGE_STATE;
 const DEFAULT_HA_CONFIG_DIR = HA_URL.includes(":18124")
   ? resolve(ROOT, "../../../../config/homeassistant-verify")
   : resolve(ROOT, "../../../../config/homeassistant");
@@ -279,7 +280,12 @@ async function main() {
   await syncThemeFile();
 
   const browser = await chromium.launch({ headless: HEADLESS });
-  const page = await browser.newPage({ viewport: { width: 1253, height: 691 }, deviceScaleFactor: 1 });
+  const context = await browser.newContext({
+    viewport: { width: 1253, height: 691 },
+    deviceScaleFactor: 1,
+    ...(HA_STORAGE_STATE ? { storageState: HA_STORAGE_STATE } : {}),
+  });
+  const page = await context.newPage();
   const report = [];
 
   try {

@@ -11,6 +11,7 @@ const THEME_FILE = join(THEMES_DIR, "yeelight.yaml");
 const HACS_FILE = join(ROOT, "hacs.json");
 const README_FILE = join(ROOT, "README.md");
 const README_ZH_FILE = join(ROOT, "README_zh.md");
+const PREVIEW_SVG_FILE = join(ROOT, "assets/preview.svg");
 const SCREENSHOTS_DIR = join(ROOT, "assets/screenshots");
 const SCREENSHOT_REPORT_FILE = join(SCREENSHOTS_DIR, "ha-theme-screenshots.json");
 const NATIVE_CONTROL_REPORT_FILE = join(SCREENSHOTS_DIR, "ha-native-controls.json");
@@ -140,6 +141,7 @@ const REQUIRED_TOKENS = [
   // （两扩展 src/ 全量搜索无 var(--yl-...) 命中），故从必选清单移除；
   // 其余 16 个都有真实消费点（base.ts / styles.ts / geometry-*.styles.ts / accents.ts）。
   "yl-accent",
+  "yl-primary-text",
   "yl-accent-soft",
   "yl-surface",
   "yl-surface-soft",
@@ -195,6 +197,16 @@ const CONTROL_CONTRAST_CHECKS = [
   // fill-primary-quiet-resting 由色阶 95 档派生（不再要求主题显式声明），
   // 这里直接用档位自证：40 档文字落在 95 档底上 = 3.04。
   ["ha-color-primary-95", "ha-color-primary-40", 3],
+  // 文本、辅助色与 --yl-primary-text 品牌文字色对比度守卫
+  ["primary-background-color", "primary-text-color", 4.5],
+  ["primary-background-color", "secondary-text-color", 4.5],
+  ["card-background-color", "primary-text-color", 4.5],
+  ["card-background-color", "secondary-text-color", 4.5],
+  ["card-background-color", "accent-color", 3],
+  ["card-background-color", "success-color", 3],
+  ["card-background-color", "yl-primary-text", 4.5],
+  ["primary-background-color", "yl-primary-text", 4.5],
+  ["yl-surface-soft", "yl-primary-text", 4.5],
 ];
 
 function fail(message) {
@@ -418,6 +430,8 @@ function assertThemeTokens() {
     fail(`All exported theme names must start with Yeelight: ${names.join(", ")}`);
   }
 
+  let darkVariantCount = 0;
+
   for (const name of REQUIRED_THEMES) {
     const theme = themes.get(name);
     if (!theme) {
@@ -433,23 +447,112 @@ function assertThemeTokens() {
             }
             return {
               label: `${name} ${mode}`,
+              isDark: mode === "dark",
+              modeTokens,
               tokens: new Set([...theme.keys, ...modeTokens]),
               values: new Map([...theme.values, ...(theme.modeValues.get(mode) || new Map())]),
             };
           })
-        : [{ label: name, tokens: theme.keys, values: theme.values }];
+        : theme.modes.has("dark")
+          ? [
+              {
+                label: `${name} dark`,
+                isDark: true,
+                modeTokens: theme.modes.get("dark"),
+                tokens: new Set([...theme.keys, ...theme.modes.get("dark")]),
+                values: new Map([...theme.values, ...(theme.modeValues.get("dark") || new Map())]),
+              },
+            ]
+          : [{ label: name, isDark: false, modeTokens: null, tokens: theme.keys, values: theme.values }];
 
     if (name === "Yeelight Minimal" && theme.modes.get("dark").size < 20) {
       fail("Yeelight Minimal modes.dark must override the light baseline with a real dark palette.");
     }
 
-    for (const { label, tokens, values } of tokenSets) {
+    for (const { label, isDark, modeTokens, tokens, values } of tokenSets) {
       const missing = REQUIRED_TOKENS.filter((token) => !tokens.has(token));
       if (missing.length > 0) {
         fail(`${label} is missing required tokens: ${missing.join(", ")}`);
       }
+      if (modeTokens && !modeTokens.has("yl-primary-text")) {
+        fail(`${label} mode block must explicitly define yl-primary-text.`);
+      }
+      assertUnifiedCardRadius(label, values);
+      assertNoDanglingVarRefs(label, tokens, values);
+      if (isDark) {
+        darkVariantCount += 1;
+        assertDarkAvatarContrast(label, tokens, values, modeTokens);
+      }
+      if (name === "Yeelight Classic Light") {
+        assertClassicLightContrast(label, values);
+      }
       assertControlContrast(label, tokens, values);
       assertBrandRamp(label, tokens, values, rampKindFor(name));
+    }
+  }
+  if (darkVariantCount !== 4) {
+    fail(`Expected 4 dark theme variants with text-light-primary-color, found ${darkVariantCount}.`);
+  }
+}
+
+function assertUnifiedCardRadius(label, values) {
+  const radius = (values.get("ha-card-border-radius") || "").trim();
+  if (radius !== "12px") {
+    fail(`${label} ha-card-border-radius must be "12px" (single source of truth), got: ${radius || "missing"}`);
+  }
+  const ylRadius = (values.get("yl-radius-card") || "").trim();
+  if (ylRadius !== "12px") {
+    fail(`${label} yl-radius-card must align with ha-card-border-radius ("12px"), got: ${ylRadius || "missing"}`);
+  }
+}
+
+function assertNoDanglingVarRefs(label, tokens, values) {
+  const pattern = /var\(\s*--([A-Za-z0-9_-]+)/g;
+  for (const [token, value] of values) {
+    if (typeof value !== "string" || !value.includes("var(")) {
+      continue;
+    }
+    for (const match of value.matchAll(pattern)) {
+      const ref = match[1];
+      if (!tokens.has(ref)) {
+        fail(`${label} token "${token}" has dangling var(--${ref}) reference.`);
+      }
+    }
+  }
+}
+
+function assertDarkAvatarContrast(label, tokens, values, modeTokens) {
+  if (!tokens.has("text-light-primary-color")) {
+    fail(`${label} dark mode must define text-light-primary-color for ha-user-badge contrast.`);
+  }
+  if (modeTokens && !modeTokens.has("text-light-primary-color")) {
+    fail(`${label} modes.dark must define text-light-primary-color.`);
+  }
+  const bg = values.get("light-primary-color");
+  const fg = values.get("text-light-primary-color");
+  const ratio = contrastRatio(bg, fg);
+  if (ratio === null || ratio < 7) {
+    fail(
+      `${label} avatar contrast light-primary-color vs text-light-primary-color is ${ratio === null ? "invalid" : ratio.toFixed(2)}, ` +
+        `expected at least 7.00 (WCAG AAA). Values: ${bg} / ${fg}`
+    );
+  }
+}
+
+function assertClassicLightContrast(label, values) {
+  const surfaces = ["card-background-color", "primary-background-color"];
+  const fgTokens = ["warning-color", "success-color", "accent-color", "secondary-text-color"];
+  for (const bgToken of surfaces) {
+    const bg = values.get(bgToken);
+    for (const fgToken of fgTokens) {
+      const fg = values.get(fgToken);
+      const ratio = contrastRatio(bg, fg);
+      if (ratio === null || ratio < 4.5) {
+        fail(
+          `${label} contrast ${bgToken} vs ${fgToken} is ${ratio === null ? "invalid" : ratio.toFixed(2)}, ` +
+            `expected at least 4.50. Values: ${bg} / ${fg}`
+        );
+      }
     }
   }
 }
@@ -522,23 +625,12 @@ function assertBrandRamp(label, tokens, values, kind = "amber") {
     }
   }
 
-  // 色相必须落在琥珀区间（30°–45°），否则品牌调性丢失。
+  // 色相必须落在主题品牌区间，否则品牌调性丢失。
   for (const { step, color } of lums) {
-    const max = Math.max(color.r, color.g, color.b);
-    const min = Math.min(color.r, color.g, color.b);
-    if (max - min < 8) {
+    const hue = colorHue(color);
+    if (hue === null) {
       continue; // 极暗/极亮档本就接近中性灰，跳过
     }
-    const d = max - min;
-    let hue;
-    if (max === color.r) {
-      hue = ((color.g - color.b) / d) % 6;
-    } else if (max === color.g) {
-      hue = (color.b - color.r) / d + 2;
-    } else {
-      hue = (color.r - color.g) / d + 4;
-    }
-    hue = (hue * 60 + 360) % 360;
     if (hue < hueRange.min || hue > hueRange.max) {
       fail(`${label} brand ramp step ${step} hue is ${hue.toFixed(0)}°, expected ${hueRange.text}.`);
     }
@@ -560,6 +652,50 @@ function assertBrandRamp(label, tokens, values, kind = "amber") {
   const accent = (values.get("yl-accent") || "").trim().toLowerCase();
   if (primary && accent && primary !== accent) {
     fail(`${label} brand split: yl-accent ${accent} must equal primary-color ${primary}.`);
+  }
+
+  // --yl-primary-text 必须属于当前主题的同一品牌色相（防止 Classic 蓝落回琥珀色）。
+  const primaryTextColor = parseCssColor(values.get("yl-primary-text"));
+  if (!primaryTextColor) {
+    fail(`${label} has non-static yl-primary-text: ${values.get("yl-primary-text")}`);
+  }
+  const ptHue = colorHue(primaryTextColor);
+  if (ptHue === null || ptHue < hueRange.min || ptHue > hueRange.max) {
+    fail(`${label} yl-primary-text hue is ${ptHue === null ? "achromatic" : `${ptHue.toFixed(0)}°`}, expected ${hueRange.text}.`);
+  }
+}
+
+function colorHue(color) {
+  const max = Math.max(color.r, color.g, color.b);
+  const min = Math.min(color.r, color.g, color.b);
+  if (max - min < 8) {
+    return null;
+  }
+  const d = max - min;
+  let hue;
+  if (max === color.r) {
+    hue = ((color.g - color.b) / d) % 6;
+  } else if (max === color.g) {
+    hue = (color.b - color.r) / d + 2;
+  } else {
+    hue = (color.r - color.g) / d + 4;
+  }
+  return (hue * 60 + 360) % 360;
+}
+
+function assertPreviewSvg() {
+  const svg = readText(PREVIEW_SVG_FILE).toLowerCase();
+  const staleHexes = ["#ffb84d", "#ffc56d", "#60a5fa", "#22c55e", "#34d399", "#1e3a5f", "#dbeafe", "#513a1d", "#ffe2ae"];
+  for (const hex of staleHexes) {
+    if (svg.includes(hex)) {
+      fail(`assets/preview.svg still contains stale legacy color ${hex}; sync it with themes/yeelight.yaml.`);
+    }
+  }
+  const requiredHexes = ["#c87e00", "#ffa811", "#208fff", "#80bfff", "#9e6300", "#1b7f45", "#1e70bf"];
+  for (const hex of requiredHexes) {
+    if (!svg.includes(hex)) {
+      fail(`assets/preview.svg is missing current theme color ${hex}.`);
+    }
   }
 }
 
@@ -812,6 +948,7 @@ assertHacsMetadata();
 assertThemeFiles();
 assertNoYamlMergeKeys();
 assertThemeTokens();
+assertPreviewSvg();
 assertDocs();
 assertScreenshotEvidence();
 assertNativeControlEvidence();

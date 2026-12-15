@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse as parseYaml } from "yaml";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const WORKSPACE_ROOT = resolve(ROOT, "../..");
@@ -18,6 +19,8 @@ const NATIVE_CONTROL_REPORT_FILE = join(SCREENSHOTS_DIR, "ha-native-controls.jso
 const HACS_PR_BODY_FILE = join(ROOT, "docs/hacs-default-pr-body.md");
 const HACS_SUBMISSION_DOC_FILE = join(ROOT, "docs/hacs-default-submission.md");
 const PACKAGE_FILE = join(ROOT, "package.json");
+const LOCKFILE_FILE = join(ROOT, "package-lock.json");
+const CHANGELOG_FILE = join(ROOT, "CHANGELOG.md");
 const DOCKERFILE = join(WORKSPACE_ROOT, "Dockerfile");
 const CONFIGURATION_FILE = join(WORKSPACE_ROOT, "config/configuration.yaml");
 const ENTRYPOINT_FILE = join(WORKSPACE_ROOT, "scripts/docker-entrypoint.sh");
@@ -397,6 +400,80 @@ function assertHacsMetadata() {
   }
 }
 
+// 行级 parseThemeKeys 只认既定缩进形态；这里再交给 yaml 库按 YAML 1.2 + uniqueKeys 真实解析一次，
+// 重复键（HA 会报 duplicate-key 警告）、错误缩进、未加引号的非字符串取值都会在这里暴露。
+function assertThemeYamlParses() {
+  let parsed;
+  try {
+    parsed = parseYaml(readText(THEME_FILE), { uniqueKeys: true });
+  } catch (error) {
+    fail(`themes/yeelight.yaml is not valid YAML: ${String(error.message).split("\n")[0]}`);
+  }
+
+  const names = Object.keys(parsed || {});
+  if (names.join("|") !== REQUIRED_THEMES.join("|")) {
+    fail(`Parsed YAML theme order or names mismatch: ${names.join(", ")}`);
+  }
+
+  for (const [name, theme] of Object.entries(parsed)) {
+    if (theme === null || typeof theme !== "object" || Array.isArray(theme)) {
+      fail(`${name} must be a mapping of CSS variables.`);
+    }
+
+    for (const [key, value] of Object.entries(theme)) {
+      if (key === "modes") {
+        for (const [mode, overrides] of Object.entries(value || {})) {
+          if (!["light", "dark"].includes(mode) || overrides === null || typeof overrides !== "object") {
+            fail(`${name} modes must only contain light/dark mappings.`);
+          }
+          if (Object.values(overrides).some((override) => typeof override !== "string")) {
+            fail(`${name} modes.${mode} values must all be quoted strings.`);
+          }
+        }
+        continue;
+      }
+      if (typeof value !== "string") {
+        fail(`${name}.${key} must be a quoted string, got ${value === null ? "null" : typeof value}.`);
+      }
+    }
+  }
+}
+
+// 发布三处版本必须同步：package.json / package-lock.json / CHANGELOG 最新一节，
+// 且两份 README 的发布说明都要带当前 v{version}，release-notes.mjs 才能拼出中英 Release 正文。
+function assertReleaseVersionSync() {
+  const { version } = JSON.parse(readText(PACKAGE_FILE));
+  if (!/^\d+\.\d+\.\d+$/.test(version)) {
+    fail(`package.json version must be plain semver, got "${version}".`);
+  }
+
+  const lock = JSON.parse(readText(LOCKFILE_FILE));
+  if (lock.version !== version || lock.packages?.[""]?.version !== version) {
+    fail("package-lock.json version must match package.json.");
+  }
+
+  const changelog = readText(CHANGELOG_FILE);
+  const firstVersion = changelog.match(/^## \[([^\]]+)\]/m);
+  if (!firstVersion || firstVersion[1] !== version) {
+    fail(`CHANGELOG.md must start with a "## [${version}]" section, found "${firstVersion?.[1] ?? "none"}".`);
+  }
+  const escaped = version.replace(/\./g, "\\.");
+  if (!new RegExp(`^## \\[${escaped}\\] - \\d{4}-\\d{2}-\\d{2}$`, "m").test(changelog)) {
+    fail(`CHANGELOG.md "## [${version}]" heading must carry a release date (YYYY-MM-DD).`);
+  }
+
+  const readme = readText(README_FILE);
+  const releaseNotes = readme.split(/^## /m).find((section) => section.startsWith("Release notes\n"));
+  if (!releaseNotes || !releaseNotes.includes(`v${version}`)) {
+    fail(`README.md must have a "## Release notes" section that mentions v${version}.`);
+  }
+
+  const readmeZh = readText(README_ZH_FILE);
+  const releaseNotesZh = readmeZh.split(/^## /m).find((section) => section.startsWith("发布说明\n"));
+  if (!releaseNotesZh || !releaseNotesZh.includes(`v${version}`)) {
+    fail(`README_zh.md must have a "## 发布说明" section that mentions v${version}.`);
+  }
+}
 function assertThemeFiles() {
   if (!existsSync(THEMES_DIR)) {
     fail("Missing themes directory.");
@@ -953,6 +1030,8 @@ assertDocs();
 assertScreenshotEvidence();
 assertNativeControlEvidence();
 assertHacsSubmissionDocs();
+assertThemeYamlParses();
+assertReleaseVersionSync();
 
 if (canValidateWorkspaceIntegration()) {
   assertDistributionIntegration();

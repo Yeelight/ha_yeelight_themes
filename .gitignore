@@ -3,3 +3,5 @@ playwright-report/
 test-results/
 .env
 .env.*
+dist/
+release-notes.md

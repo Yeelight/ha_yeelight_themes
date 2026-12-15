@@ -137,6 +137,17 @@ HA_URL=http://localhost:18124 HA_USERNAME=<user> HA_PASSWORD=<password> npm run 
 
 原生控件验证会将 `themes/yeelight.yaml` 同步到本地 HA 运行时主题文件，调用 `frontend.reload_themes`，逐个应用 Yeelight 深色主题用例，包括 `Yeelight Minimal` 的 `dark: true` 模式，截取 `/profile/general`，并在 `assets/screenshots/ha-native-controls.json` 中记录 select/dropdown 表单控件的对比度。
 
+## 发布说明
+
+当前版本：**v1.1.0**。每次推送 `v*` 标签都会自动发布 GitHub Release：英文正文取自 [CHANGELOG.md](CHANGELOG.md)，中文正文取自本节。
+
+### v1.1.0（2026-12-15）
+
+- **新增** — 每套主题内嵌 11 档品牌色阶（`ha-color-primary-05` … `95`），按亮度阶梯镜像生成，HA 原生开关、复选框、单选、按钮、滑块、链接和选中态全部跟随 Yeelight 品牌色，对比度与官方默认一致。新增 `--state-unavailable-color`、`--yl-warm`、`--yl-primary-text`。校验脚本新增色阶形态、`yl-accent === primary-color`、文字与头像对比度、统一卡片圆角等守卫。
+- **变更** — `--primary-color` 及其 MDC/MDS 同义变量落到色阶上（浅色主题取 40 档，对白 3.26；深色主题取 60 档，对深 8.63）。`--yl-accent`、`--yl-primary`、`--yl-control-active-color` 跟随 `primary-color`；`--yl-warm` 六套主题统一为琥珀色；`ha-card-border-radius` 与 `yl-radius-card` 统一为 `12px`。截图与预览图已重新采集。
+- **移除** — 每套主题删除 55 个无读取方的变量（每套 169 → 128 个键，文件 1199 → 1038 行）。
+- **修复** — 原生控件不再回退到 HA 默认青色；`--yl-accent` 残留旧值导致的双主色问题；Yeelight 卡片点亮开关滑块对轨道对比度达到 3.26；深色主题侧边栏头像与 `Yeelight Classic Light` 全部文字/表面对比度达到 4.5。
+
 ## 自定义
 
 你可以复制主题到自己的 YAML 文件，再覆盖需要调整的变量：
